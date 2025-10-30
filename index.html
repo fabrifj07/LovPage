@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Declaracion amorosa ❤</title>
+
+  <style>
+    :root{
+      --accent: #d63384;
+      --bubble-bg: rgba(255,255,255,0.75);
+      --card-bg: rgba(255,255,255,0.85);
+      --shadow: 0 8px 15px rgba(0,0,0,0.20);
+    }
+
+    /*Layout base*/
+    body{
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+      margin:0;
+      background:url('https://img.freepik.com/vector-gratis/tema-san-valentin-corazones-cielo-rosa_1308-38030.jpg?semt=ais_hybrid&w=740') no-repeat center center fixed;
+      background-size:cover;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      text-align:center;
+      overflow:hidden;
+      position:relative;
+    }
+
+    /*Cartel principal*/
+    .message{
+      background: var(--card-bg);
+      padding: 24px 28px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      font-size: clamp(22px, 4vw, 32px);
+      color: var(--accent);
+      font-weight: 800;
+      margin-bottom: 20px;
+      transition: transform .25s ease;
+      animation: bounce 1.2s ease-in-out infinite;
+      z-index: 2;
+    }
+    .message:hover{ transform: scale(1.06); }
+
+    @keyframes bounce{
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-12px); }
+    }
+
+    /*Texto encantador lateral (opcional)*/
+    .text-container{
+      position:absolute; inset:0;
+      pointer-events:none;
+    }
+    .charming-text{
+      position:absolute;
+      font-size: 18px;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      color: var(--accent);
+      animation: fadeInText 6s ease-in-out infinite;
+      z-index:1;
+      padding: 8px 16px;
+      border-radius: 24px;
+      background-color: var(--bubble-bg);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      max-width: 80vw;
+      word-wrap: break-word;
+    }
+    .charming-text.ct1{ top: 15%; left: 5%; animation-duration: 6s; text-align:left;}
+    .charming-text.ct2{ top: 25%; left: 5%; animation-duration: 7s; text-align:left;}
+    .charming-text.ct3{ top: 35%; left: 5%; animation-duration: 8s; text-align:left;}
+    .charming-text.ct4{ top: 15%; right:5%; animation-duration: 6s; text-align:right;}
+    .charming-text.ct5{ top: 25%; right:5%; animation-duration: 7s; text-align:right;}
+    .charming-text.ct6{ top: 35%; right:5%; animation-duration: 8s; text-align:right;}
+
+    @keyframes fadeInText{
+      0%   { opacity:0; }
+      50%  { opacity:.65; transform: scale(1.06); }
+      100% { opacity:1; transform: scale(1); }
+    }
+
+    /*Corazones flotando*/
+    .hearts{
+      position:absolute;
+      top:20%;
+      left:10%;
+      z-index:0;
+      font-size:50px;
+      color:#ff99b6;
+      animation: floatHearts 5s ease-in-out infinite;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,.15));
+      user-select:none;
+      pointer-events:none;
+    }
+    .hearts.h2 { left:25%; animation-duration:6s; }
+    .hearts.h3 { left:40%; animation-duration:7s; }
+    .hearts.h4 { left:60%; animation-duration:8s; }
+    .hearts.h5 { left:75%; animation-duration:9s; }
+
+    @keyframes floatHearts{
+      0%   { transform: translateY(0)   scale(1);   opacity: .95; }
+      50%  { transform: translateY(-140px) scale(1.35); opacity: .55; }
+      100% { transform: translateY(0)   scale(1);   opacity: .95; }
+    }
+
+    /*Flores (abajo)*/
+    .flowers{
+      position:absolute;
+      bottom:10px;
+      font-size:28px;
+      animation: flowerAnimation 5s ease-in-out infinite;
+      user-select:none;
+      pointer-events:none;
+    }
+    .flowers.f1{ left:10%;  animation-duration:6s; }
+    .flowers.f2{ left:30%;  animation-duration:7s; }
+    .flowers.f3{ left:50%;  animation-duration:8s; }
+    .flowers.f4{ left:70%;  animation-duration:9s; }
+    .flowers.f5{ left:90%;  animation-duration:10s;}
+
+    @keyframes flowerAnimation{
+      0%   { transform: translateY(0);   opacity:0; }
+      50%  { transform: translateY(-40px); opacity:1; }
+      100% { transform: translateY(0);   opacity:0; }
+    }
+
+    /*Burbujas de texto (dinámicas)*/
+    #bubbles-text{
+      position:absolute; inset:0;
+      pointer-events:none; overflow:hidden; z-index:1;
+    }
+    .text-bubble{
+      position:absolute;
+      font-size:18px;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      color: var(--accent);
+      background-color: var(--bubble-bg);
+      padding: 10px 20px;
+      border-radius: 25px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      animation: floatText 8s ease-in-out forwards;
+      white-space: nowrap;
+    }
+    @keyframes floatText{
+      0%   { opacity:0; transform: scale(.6) translateY(0); }
+      50%  { opacity:1; transform: scale(1.12) translateY(-40px); }
+      100% { opacity:0; transform: scale(1) translateY(-90px); }
+    }
+
+    /*Responsive*/
+    @media (max-width: 768px){
+      body{ background-position:center top; background-size:cover; }
+      .message{ font-size: 24px; padding: 18px 22px; }
+      .charming-text{ font-size: 16px; padding: 8px 14px; }
+      .hearts{ font-size: 40px; }
+      .flowers{ font-size: 24px; }
+      .text-bubble{ font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Cartel principal -->
+  <div class="message" aria-live="polite">Me gustas muchisimo Maria   ❤</div>
+
+  <!-- Textos fijos opcionales a los lados -->
+  <div class="text-container" aria-hidden="true">
+    <div class="charming-text ct1">Desde que te vi tus fotos me gustastes 💞</div>
+    <div class="charming-text ct2">Tus ojitos son lo que me fascina de usted ✨</div>
+    <div class="charming-text ct3">Nose que tienes pero todo de ti me encanta 🌟</div>
+    <div class="charming-text ct4">Hablar contigo mejora mi dia 🏡</div>
+    <div class="charming-text ct5">Por ti iria hasta el fin del mundo ☀️</div>
+    <div class="charming-text ct6">Tienes algo que hace que no quiera mirar a nadie mas 💖</div>
+  </div>
+
+  <!-- Corazones decorativos -->
+  <div class="hearts">❤</div>
+  <div class="hearts h2">❤</div>
+  <div class="hearts h3">❤</div>
+  <div class="hearts h4">❤</div>
+  <div class="hearts h5">❤</div>
+
+  <!-- Flores decorativas -->
+  <div class="flowers f1">🌸</div>
+  <div class="flowers f2">🌷</div>
+  <div class="flowers f3">🌼</div>
+  <div class="flowers f4">🌺</div>
+  <div class="flowers f5">🌻</div>
+
+  <!-- Contenedor para burbujas dinámicas -->
+  <div id="bubbles-text" aria-hidden="true"></div>
+
+  <script>
+    // Mensajes románticos aleatorios
+    const messages = [
+      "Espero y podamos ser mas que amigos ❤",
+      "Hablar contigo es de lo mejor 🌟",
+      "Eres mi persona favorita 💕",
+      "Nose en que momento empezastes a gustarme 🥰",
+      "Eres linda 💖",
+      "Tu sonrisa me ilumina 💫",
+      "conocerte es lo mejor que me ha pasado 😍",
+      "Cada momento contigo, hace que me ponga feliz ✨",
+      "Siempre pienso en ti 💭",
+      "Mi corazón es tuyo 💘"
+    ];
+
+    const container = document.getElementById("bubbles-text");
+
+    function createTextBubble(){
+      const bubble = document.createElement("div");
+      bubble.className = "text-bubble";
+      bubble.textContent = messages[Math.floor(Math.random() * messages.length)];
+
+      // Posición de partida (aleatoria pero dentro de márgenes seguros)
+      const left = Math.random() * 80 + 10; // 10% .. 90%
+      const top  = Math.random() * 80 + 10; // 10% .. 90%
+      bubble.style.left = left + "vw";
+      bubble.style.top  = top + "vh";
+
+      container.appendChild(bubble);
+
+      // Ajuste finito para evitar desbordes si el texto es largo
+      setTimeout(() => {
+        const rect = bubble.getBoundingClientRect();
+
+        if (rect.right > window.innerWidth) {
+          const newLeft = window.innerWidth - rect.width - 10;
+          bubble.style.left = `${newLeft}px`;
+        }
+        if (rect.bottom > window.innerHeight) {
+          const newTop = window.innerHeight - rect.height - 10;
+          bubble.style.top = `${newTop}px`;
+        }
+        if (rect.left < 0)  bubble.style.left = "10px";
+        if (rect.top  < 0)  bubble.style.top  = "10px";
+      }, 10);
+
+      // Remover tras finalizar animación (~8s)
+      setTimeout(() => bubble.remove(), 8000);
+    }
+
+    // Crear una burbuja cada 500 ms
+    setInterval(createTextBubble, 500);
+  </script>
+</body>
+</html>
